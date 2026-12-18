@@ -1,119 +1,69 @@
-<p align="center">
-  <img src="assets/builder-mark.svg" width="100%" alt="Gedeon Mugisho Matabaro. Founder and systems builder. I turn difficult systems into things people can use." />
-</p>
+<picture>
+  <source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/portrait-small-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/portrait-still.svg">
+  <source media="(max-width: 680px)" srcset="assets/portrait-small.svg">
+  <img src="assets/portrait.svg" width="100%" alt="Gedeon Matabaro · Software engineer and systems architect · DevOps and product design · Kinshasa, DR Congo">
+</picture>
 
-<p align="center">
-  <a href="#work-you-can-open">Work</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://x.com/guidegdm">Notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/guidegdm">Experience</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://globiguard.com">GlobiGuard</a>
-</p>
+I'm **Gedeon Mugisho Matabaro**. I grew up in DR Congo and studied computer science in India. Today I work from Kinshasa. I'm CTO at [GlobiGuard](https://globiguard.com) and I'm building [Elite Tech](https://elitetech.africa).
 
-## Hello — I'm Gedeon.
+I want to build a software company in Congo whose tools other engineers reach for when the stakes are high. Here's the kind of problem I like to work through.
 
-I build at the point where **software, people, and difficult constraints** meet. I grew up in the Democratic Republic of the Congo, studied computer science in India, and now build from Kinshasa.
+## The server saved it. The reply never arrived.
 
-Today I am CTO at **[GlobiGuard](https://globiguard.com)**. I work across architecture, model training, product, and the open-source libraries and SDKs that let developers use what we build.
+A field worker taps **Submit** just as the network drops. The phone still has the form. The server may already have it too. **What should the button say?**
 
-But a job title is only one frame. My real practice is learning how a complicated idea becomes a clear system—and how that system becomes useful to someone else.
+<picture>
+  <source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/exchange-small-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/exchange-still.svg">
+  <source media="(max-width: 680px)" srcset="assets/exchange-small.svg">
+  <img src="assets/exchange.svg" width="100%" alt="The phone saves a request locally. The server accepts it, but the receipt is lost. The phone retries with the same identifier and receives the original receipt. Only one record is created.">
+</picture>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>01 / I frame</h3>
-      Before I reach for a framework, I look for the hidden question: where does state live, who has authority, what happens after failure, and what must remain explainable?
-    </td>
-    <td width="50%" valign="top">
-      <h3>02 / I engineer</h3>
-      I move from interface to API, model, database, queue, and deployment. The boundaries between layers are often where the real product lives.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>03 / I shape</h3>
-      I care about language, rhythm, hierarchy, and interaction. Design is how a system reveals its character—not decoration applied after it works.
-    </td>
-    <td width="50%" valign="top">
-      <h3>04 / I lead</h3>
-      I turn incomplete information into a direction, make the technical tradeoffs visible, and stay close enough to the code to keep decisions honest.
-    </td>
-  </tr>
-</table>
-
-## Range, with a point of view
-
-| Layer | What I work on | What I care about |
-|:--|:--|:--|
-| **Intelligence** | Model training, agents, tool use, evaluation, human review | Useful autonomy with clear boundaries |
-| **Systems** | Distributed services, APIs, databases, queues, caching, synchronization | State, failure, evidence, and recovery |
-| **Product** | Web and mobile products, workflow design, interaction systems | Making complexity feel navigable |
-| **Infrastructure** | Containers, cloud delivery, CI/CD, observability | Software that survives outside the demo |
-| **Operating** | Technical strategy, company building, cross-border execution | Finding the real constraint and moving through it |
+I'd show **Saved on this device**. The person can move on. The software still has work to do.
 
 <details>
-<summary><strong>The working set</strong> — languages and tools I reach for</summary>
-<br />
+<summary><b>How I'd design the retry</b> &nbsp; / &nbsp; State, concurrency and recovery</summary>
 
-**Languages** · TypeScript, Python, Go, Rust, SQL, JavaScript, Dart<br />
-**Application** · React, Next.js, Node.js, NestJS, Flutter, REST, gRPC<br />
-**Data & events** · PostgreSQL, Redis, Redis Streams, event-driven systems, offline synchronization<br />
-**Delivery** · Docker, Kubernetes, cloud infrastructure, CI/CD, observability
+1. **On the device**, persist the form and its operation ID together before showing the local confirmation. A restart should pick up the same pending submission.
+2. **On the server**, scope the ID to the organisation and operation. Enforce uniqueness in the database. Commit the record and its receipt in one transaction. If the same ID arrives with different content, flag the conflict.
+3. **In the interface**, show *Confirmed* only after the receipt comes back. Give anyone waiting on a failed sync a way to see why and what to do next.
+
+My first test would cut the connection immediately after commit. Then I'd restart the app and send two retries at once. I want one record, the same receipt and an empty local queue.
 
 </details>
 
-## A practice, not a stack
+<details>
+<summary><b>What I'd look for after deploying</b> &nbsp; / &nbsp; DevOps and observability</summary>
 
-I started by building web and mobile products: a learning platform, realtime applications, commerce systems, and a ride-sharing prototype. Backend work pulled me deeper into service boundaries, gRPC, streams, data, and deployment. AI work brought a new set of questions about models that act, evidence, evaluation, and human judgment.
+A green API dashboard can hide a week's worth of forms sitting on phones. I'd track the age of the oldest pending submission on each device and report it on reconnect, alongside the time of the last successful sync.
 
-The technologies changed. The instinct stayed the same: **follow the problem through every layer instead of stopping where one discipline ends.**
+A device that hasn't checked in is an unknown. I'd show it separately from a device reporting zero pending forms. That distinction changes who gets a call in the morning.
 
-### Three notes I keep returning to
+</details>
 
-> A model can propose an action. A system still has to take responsibility for it.
+## Three ways to see my work
 
-> Offline is not an edge case when you build for the real world.
+**[FieldFlow](https://github.com/guidegdm/fieldflow)　↗　Systems architecture**<br>
+Field operations with unreliable connectivity. Start with the [live demo](https://fieldflow-tau.vercel.app) and look at what a person can still do after the network disappears.
 
-> The best interface is not the one with the least complexity. It is the one that makes the right complexity understandable.
+**[GDMCode](https://github.com/guidegdm/gdmcode)　↗　AI engineering**<br>
+A local coding tutor and terminal agent. The design decision I care about most is who gets to write a file. The model can propose a change. The harness checks permissions and controls the write.
 
-## Work you can open
+**[Interactive explainer](https://github.com/guidegdm/demo-globiguard)　↗　Product design**<br>
+An experiment in teaching a technical idea through motion. [Follow the sequence](https://demo-globiguard.vercel.app) and watch how the interface directs attention from one decision to the next.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/globiguard">Open-source SDKs ↗</a></strong><br /><br />
-      Developer libraries across ecosystems for bringing governed AI workflows into existing software.
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/guidegdm/fieldflow">FieldFlow ↗</a></strong><br /><br />
-      An offline-first workflow platform designed for field teams working with unreliable connectivity. <a href="https://fieldflow-tau.vercel.app">Live demo</a>.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <strong><a href="https://demo-globiguard.vercel.app">Interactive explainer ↗</a></strong><br /><br />
-      A visual product story for making an unfamiliar technical system understandable without flattening the idea.
-    </td>
-  </tr>
-</table>
+<details>
+<summary><b>Tools I work with</b></summary>
 
-These are evidence, not the whole identity. GitHub's native contribution graph on this profile shows the day-to-day work without a duplicate or imitation.
+- **Software** · TypeScript, Python, Go, Rust, SQL, Dart
+- **Interfaces** · React, Next.js, Flutter
+- **Services and data** · Node.js, NestJS, gRPC, PostgreSQL, Redis
+- **Operations** · Docker, Kubernetes, CI/CD, observability
 
-## Before the code
-
-In university, I wanted to bring international students from different campuses in Odisha together, but inter-university events were not allowed. I created an independent student association outside any one campus. When the university saw the community could organize elsewhere, it offered to host and support the event instead.
-
-That experience still shapes how I build: a constraint is real, but the first shape it presents is rarely the only way through.
-
-`DRC` → `India` → **Kinshasa**
+</details>
 
 ---
 
-<p align="center">
-  <strong>I'm always interested in people building where technology meets the untidy real world.</strong><br /><br />
-  <a href="https://github.com/guidegdm">GitHub</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://x.com/guidegdm">X</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/guidegdm">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.instagram.com/guidegdm">Instagram</a>
-</p>
-
-<p align="center"><sub>Built by hand. Kept human.</sub></p>
+**What are you building, and where does it break?**<br>
+[LinkedIn](https://www.linkedin.com/in/guidegdm)　/　[X](https://x.com/guidegdm)　/　[Instagram](https://www.instagram.com/guidegdm)

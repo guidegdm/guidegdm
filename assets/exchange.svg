@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 485" width="1200" height="485" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">One action. Two requests. One record.</title><desc id="desc">The device submits request 42. The server commits once but its reply is lost. A retry with the same key returns the original receipt.</desc>
+
+    <style>
+      @media all{
+        .m1{animation:send1 10s linear infinite}
+    @keyframes send1{0%,3%{transform:translateX(0);opacity:0}4%{opacity:1}15%{transform:translateX(646px);opacity:1}16%,100%{transform:translateX(646px);opacity:0}}
+.m2{animation:send2 10s linear infinite}
+    @keyframes send2{0%,20%{transform:translateX(0);opacity:0}21%{opacity:1}32%{transform:translateX(-399px);opacity:1}33%,100%{transform:translateX(-399px);opacity:0}}
+.m3{animation:send3 10s linear infinite}
+    @keyframes send3{0%,48%{transform:translateX(0);opacity:0}49%{opacity:1}60%{transform:translateX(646px);opacity:1}61%,100%{transform:translateX(646px);opacity:0}}
+.m4{animation:send4 10s linear infinite}
+    @keyframes send4{0%,69%{transform:translateX(0);opacity:0}70%{opacity:1}81%{transform:translateX(-646px);opacity:1}82%,100%{transform:translateX(-646px);opacity:0}}
+        .lost{animation:lost 10s ease infinite}
+        @keyframes lost{0%,31%,48%,100%{opacity:.55}34%,44%{opacity:1}}
+        .confirmed{animation:confirm 10s ease infinite}
+        @keyframes confirm{0%,80%,100%{fill:#f5f2e9}83%,96%{fill:#9ce5c9}}
+      }
+    </style>
+    <rect width="1200" height="485" rx="18" fill="#0d1014"/>
+
+    <text x="40" y="54" fill="#f5f2e9" font-size="23" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" >DEVICE</text>
+    <text x="1160" y="54" fill="#f5f2e9" font-size="23" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="end">SERVER</text>
+    <text x="600" y="54" fill="#a8b7c4" font-size="17" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">ONE TAP   /   TWO REQUESTS   /   ONE RECORD</text>
+    <path d="M40 81H1160M260 99V450M940 99V450" stroke="#35404b" stroke-width="1.5" fill="none" />
+    <circle cx="260" cy="151" r="5" fill="#f5f2e9" /><circle cx="940" cy="151" r="5" fill="#f5f2e9" /><circle cx="260" cy="241" r="5" fill="#f5f2e9" /><circle cx="940" cy="241" r="5" fill="#f5f2e9" /><circle cx="260" cy="331" r="5" fill="#f5f2e9" /><circle cx="940" cy="331" r="5" fill="#f5f2e9" /><circle cx="260" cy="421" r="5" fill="#f5f2e9" /><circle cx="940" cy="421" r="5" fill="#f5f2e9" />
+    <g>
+      <path d="M277 151H923" stroke="#f5f2e9" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M913 144l10 7 -10 7" stroke="#f5f2e9" stroke-width="3" fill="none" />
+      <text x="600" y="135" fill="#f5f2e9" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">SUBMIT   #42</text>
+      <g class="m1" opacity="0"><circle cx="277" cy="151" r="14" fill="#f5f2e9" opacity=".22"/><circle cx="277" cy="151" r="6" fill="#f5f2e9" /></g>
+    </g>
+    <g>
+      <path d="M923 241H524" stroke="#ff6b39" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M534 234l-10 7 --10 7" stroke="#ff6b39" stroke-width="3" fill="none" />
+      <text x="723.5" y="225" fill="#ff6b39" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">RECEIPT</text>
+      <g class="m2" opacity="0"><circle cx="923" cy="241" r="14" fill="#ff6b39" opacity=".22"/><circle cx="923" cy="241" r="6" fill="#ff6b39" /></g>
+    </g>
+    <g class="lost"><path d="M476 228l26 26m0-26-26 26" stroke="#ff6b39" stroke-width="5" fill="none" /><text x="458" y="248" fill="#ff6b39" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="end">LOST</text></g>
+    <g>
+      <path d="M277 331H923" stroke="#f5f2e9" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M913 324l10 7 -10 7" stroke="#f5f2e9" stroke-width="3" fill="none" />
+      <text x="600" y="315" fill="#f5f2e9" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">RETRY   #42</text>
+      <g class="m3" opacity="0"><circle cx="277" cy="331" r="14" fill="#f5f2e9" opacity=".22"/><circle cx="277" cy="331" r="6" fill="#f5f2e9" /></g>
+    </g>
+    <g>
+      <path d="M923 421H277" stroke="#9ce5c9" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M287 414l-10 7 --10 7" stroke="#9ce5c9" stroke-width="3" fill="none" />
+      <text x="600" y="405" fill="#9ce5c9" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">SAME RECEIPT</text>
+      <g class="m4" opacity="0"><circle cx="923" cy="421" r="14" fill="#9ce5c9" opacity=".22"/><circle cx="923" cy="421" r="6" fill="#9ce5c9" /></g>
+    </g>
+    <text x="40" y="159" fill="#f5f2e9" font-size="27" >Saved locally</text>
+    <text x="40" y="249" fill="#a8b7c4" font-size="27" >Waiting</text>
+    <text x="40" y="339" fill="#f5f2e9" font-size="27" >Reconnected</text>
+    <text x="40" y="429" fill="#9ce5c9" font-size="28" font-weight="bold" class="confirmed">Confirmed</text>
+    <text x="970" y="159" fill="#f5f2e9" font-size="27" >Write once</text>
+    <text x="970" y="339" fill="#f5f2e9" font-size="27" >Find #42</text>
+    <text x="970" y="429" fill="#9ce5c9" font-size="27" >No new write</text>
+
+</svg>
