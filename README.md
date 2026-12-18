@@ -63,12 +63,6 @@ An experiment in teaching a technical idea through motion. [Follow the sequence]
 
 </details>
 
-## A lesson from Odisha
-
-In Odisha, I wanted international students from different universities to meet. The campuses couldn't host an inter-university event, so I set up an independent student association. Once we could run the event ourselves, my university offered to host it.
-
-I still ask the question that unlocked that one. **Which part of the problem did we assume was fixed?**
-
 ---
 
 **What are you building, and where does it break?**<br>
