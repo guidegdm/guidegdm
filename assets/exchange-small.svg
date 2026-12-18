@@ -2,7 +2,7 @@
 <title id="title">One action. Two requests. One record.</title><desc id="desc">The device submits request 42. The server commits once but its reply is lost. A retry with the same key returns the original receipt.</desc>
 
     <style>
-      @media (prefers-reduced-motion:no-preference){
+      @media all{
         .m1{animation:send1 10s linear infinite}
     @keyframes send1{0%,3%{transform:translateX(0);opacity:0}4%{opacity:1}15%{transform:translateX(646px);opacity:1}16%,100%{transform:translateX(646px);opacity:0}}
 .m2{animation:send2 10s linear infinite}

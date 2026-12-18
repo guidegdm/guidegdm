@@ -49,7 +49,7 @@ function cover(compact=false){
   </defs>
   <style>
     .wire {fill:#160f10;stroke:${orange};stroke-width:1.7}
-    @media (prefers-reduced-motion:no-preference) {
+    @media all {
       .wire{animation:signal 9s linear infinite}
       @keyframes signal{0%,17%,100%{stroke:${orange}}4%{stroke:#fff7d6}9%{stroke:#ffaf66}45%,75%{stroke:#ff4313}}
       #axis{animation:turn 96s linear infinite}
@@ -76,7 +76,7 @@ function cover(compact=false){
     ${text(55,369,`Matabaro<tspan fill="${orange}">.</tspan>`,126)}
   </g>
   ${compact ? `
-  ${path("M64 560H1216","#3e4548",2)}
+  ${path("M64 566H620","#3e4548",2)}
   ${text(62,653,"Software engineer &amp; systems architect",57,ivory,'letter-spacing="-1.3"')}
   ${text(62,730,"DevOps &amp; product design",57,"#aeb7bd")}` : `
   ${path("M64 425H620","#3e4548",1.5)}
@@ -84,8 +84,8 @@ function cover(compact=false){
   ${text(63,535,"DevOps &amp; product design",32,"#aeb7bd",'letter-spacing="-.9"')}
   `}`);
 }
-writeFileSync("assets/portrait.svg",cover());
-writeFileSync("assets/portrait-small.svg",cover(true));
+save("portrait",cover());
+save("portrait-small",cover(true));
 
 
 function exchange(compact=false){
@@ -107,7 +107,7 @@ function exchange(compact=false){
   const height=compact?680:485;
   return svg(1200,height,"One action. Two requests. One record.","The device submits request 42. The server commits once but its reply is lost. A retry with the same key returns the original receipt.",`
     <style>
-      @media (prefers-reduced-motion:no-preference){
+      @media all{
         ${motion}
         .lost{animation:lost 10s ease infinite}
         @keyframes lost{0%,31%,48%,100%{opacity:.55}34%,44%{opacity:1}}
@@ -152,5 +152,13 @@ function exchange(compact=false){
     ${text(970,429,"No new write",27,ok)}
   `}`);
 }
-writeFileSync("assets/exchange.svg",exchange());
-writeFileSync("assets/exchange-small.svg",exchange(true));
+save("exchange",exchange());
+save("exchange-small",exchange(true));
+
+// Let the host document choose motion via <picture>. An external SVG's own
+// media query may not match the page-level motion preference in Chromium.
+function save(name, svg) {
+  writeFileSync("assets/"+name+".svg",svg);
+  const still=svg.replace(/@media all[\s\S]*?<\/style>/,"</style>").replace(/ style="animation-delay:[^"]+"/g,"");
+  writeFileSync("assets/"+name+"-still.svg",still);
+}

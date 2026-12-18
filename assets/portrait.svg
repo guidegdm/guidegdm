@@ -8,7 +8,7 @@
   </defs>
   <style>
     .wire {fill:#160f10;stroke:#ff6537;stroke-width:1.7}
-    @media (prefers-reduced-motion:no-preference) {
+    @media all {
       .wire{animation:signal 9s linear infinite}
       @keyframes signal{0%,17%,100%{stroke:#ff6537}4%{stroke:#fff7d6}9%{stroke:#ffaf66}45%,75%{stroke:#ff4313}}
       #axis{animation:turn 96s linear infinite}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 485" width="1200" height="485" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">One action. Two requests. One record.</title><desc id="desc">The device submits request 42. The server commits once but its reply is lost. A retry with the same key returns the original receipt.</desc>
+
+    <style>
+      </style>
+    <rect width="1200" height="485" rx="18" fill="#0d1014"/>
+
+    <text x="40" y="54" fill="#f5f2e9" font-size="23" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" >DEVICE</text>
+    <text x="1160" y="54" fill="#f5f2e9" font-size="23" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="end">SERVER</text>
+    <text x="600" y="54" fill="#a8b7c4" font-size="17" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">ONE TAP   /   TWO REQUESTS   /   ONE RECORD</text>
+    <path d="M40 81H1160M260 99V450M940 99V450" stroke="#35404b" stroke-width="1.5" fill="none" />
+    <circle cx="260" cy="151" r="5" fill="#f5f2e9" /><circle cx="940" cy="151" r="5" fill="#f5f2e9" /><circle cx="260" cy="241" r="5" fill="#f5f2e9" /><circle cx="940" cy="241" r="5" fill="#f5f2e9" /><circle cx="260" cy="331" r="5" fill="#f5f2e9" /><circle cx="940" cy="331" r="5" fill="#f5f2e9" /><circle cx="260" cy="421" r="5" fill="#f5f2e9" /><circle cx="940" cy="421" r="5" fill="#f5f2e9" />
+    <g>
+      <path d="M277 151H923" stroke="#f5f2e9" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M913 144l10 7 -10 7" stroke="#f5f2e9" stroke-width="3" fill="none" />
+      <text x="600" y="135" fill="#f5f2e9" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">SUBMIT   #42</text>
+      <g class="m1" opacity="0"><circle cx="277" cy="151" r="14" fill="#f5f2e9" opacity=".22"/><circle cx="277" cy="151" r="6" fill="#f5f2e9" /></g>
+    </g>
+    <g>
+      <path d="M923 241H524" stroke="#ff6b39" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M534 234l-10 7 --10 7" stroke="#ff6b39" stroke-width="3" fill="none" />
+      <text x="723.5" y="225" fill="#ff6b39" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">RECEIPT</text>
+      <g class="m2" opacity="0"><circle cx="923" cy="241" r="14" fill="#ff6b39" opacity=".22"/><circle cx="923" cy="241" r="6" fill="#ff6b39" /></g>
+    </g>
+    <g class="lost"><path d="M476 228l26 26m0-26-26 26" stroke="#ff6b39" stroke-width="5" fill="none" /><text x="458" y="248" fill="#ff6b39" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="end">LOST</text></g>
+    <g>
+      <path d="M277 331H923" stroke="#f5f2e9" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M913 324l10 7 -10 7" stroke="#f5f2e9" stroke-width="3" fill="none" />
+      <text x="600" y="315" fill="#f5f2e9" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">RETRY   #42</text>
+      <g class="m3" opacity="0"><circle cx="277" cy="331" r="14" fill="#f5f2e9" opacity=".22"/><circle cx="277" cy="331" r="6" fill="#f5f2e9" /></g>
+    </g>
+    <g>
+      <path d="M923 421H277" stroke="#9ce5c9" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+      <path d="M287 414l-10 7 --10 7" stroke="#9ce5c9" stroke-width="3" fill="none" />
+      <text x="600" y="405" fill="#9ce5c9" font-size="22" font-family="Consolas,'Liberation Mono',monospace" letter-spacing="1.5" text-anchor="middle">SAME RECEIPT</text>
+      <g class="m4" opacity="0"><circle cx="923" cy="421" r="14" fill="#9ce5c9" opacity=".22"/><circle cx="923" cy="421" r="6" fill="#9ce5c9" /></g>
+    </g>
+    <text x="40" y="159" fill="#f5f2e9" font-size="27" >Saved locally</text>
+    <text x="40" y="249" fill="#a8b7c4" font-size="27" >Waiting</text>
+    <text x="40" y="339" fill="#f5f2e9" font-size="27" >Reconnected</text>
+    <text x="40" y="429" fill="#9ce5c9" font-size="28" font-weight="bold" class="confirmed">Confirmed</text>
+    <text x="970" y="159" fill="#f5f2e9" font-size="27" >Write once</text>
+    <text x="970" y="339" fill="#f5f2e9" font-size="27" >Find #42</text>
+    <text x="970" y="429" fill="#9ce5c9" font-size="27" >No new write</text>
+
+</svg>

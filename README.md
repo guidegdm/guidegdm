@@ -1,4 +1,6 @@
 <picture>
+  <source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/portrait-small-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/portrait-still.svg">
   <source media="(max-width: 680px)" srcset="assets/portrait-small.svg">
   <img src="assets/portrait.svg" width="100%" alt="Gedeon Matabaro · Software engineer and systems architect · DevOps and product design · Kinshasa, DR Congo">
 </picture>
@@ -12,6 +14,8 @@ I want to build a software company in Congo whose tools other engineers reach fo
 A field worker taps **Submit** just as the network drops. The phone still has the form. The server may already have it too. **What should the button say?**
 
 <picture>
+  <source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/exchange-small-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/exchange-still.svg">
   <source media="(max-width: 680px)" srcset="assets/exchange-small.svg">
   <img src="assets/exchange.svg" width="100%" alt="The phone saves a request locally. The server accepts it, but the receipt is lost. The phone retries with the same identifier and receives the original receipt. Only one record is created.">
 </picture>
